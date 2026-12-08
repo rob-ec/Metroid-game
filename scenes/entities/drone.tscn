@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="1_gs6nb"]
 [ext_resource type="Script" uid="uid://bjv8p7ckq4he8" path="res://scenes/entities/drone.gd" id="1_n87ok"]
 [ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/fire/explosion.png" id="3_xcp44"]
+[ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="4_0tq5o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gs6nb"]
 atlas = ExtResource("1_gs6nb")
@@ -116,9 +117,54 @@ radius = 14.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_jnxny"]
 radius = 96.02083
 
+[sub_resource type="Animation" id="Animation_6vf5s"]
+resource_name = "Ligth"
+length = 1.1666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RedLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 1.1666666),
+"transitions": PackedFloat32Array(1.0000001, 1.569169, 1),
+"update": 0,
+"values": [0.0, 1.2, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0tq5o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RedLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_in55t"]
+_data = {
+&"Ligth": SubResource("Animation_6vf5s"),
+&"RESET": SubResource("Animation_0tq5o")
+}
+
 [node name="Drone" type="CharacterBody2D" unique_id=200691541]
 collision_mask = 10
 script = ExtResource("1_n87ok")
+
+[node name="RedLight" type="PointLight2D" parent="." unique_id=369780446]
+position = Vector2(0, 2)
+scale = Vector2(0.07, 0.07)
+color = Color(1, 0, 0, 1)
+energy = 0.5
+texture = ExtResource("4_0tq5o")
 
 [node name="IdleAnimation" type="AnimatedSprite2D" parent="." unique_id=1735582298]
 sprite_frames = SubResource("SpriteFrames_hvqwy")
@@ -126,6 +172,7 @@ autoplay = "default"
 frame_progress = 0.7372772
 
 [node name="ExplosionAnimation" type="AnimatedSprite2D" parent="." unique_id=589360300]
+position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_jnxny")
 animation = &"Explosion"
 frame = 8
@@ -153,6 +200,10 @@ light_mask = 0
 visibility_layer = 2
 shape = SubResource("CircleShape2D_jnxny")
 debug_color = Color(0.73961145, 0.46329743, 0.1686098, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=813629741]
+libraries/ = SubResource("AnimationLibrary_in55t")
+autoplay = &"Ligth"
 
 [connection signal="body_entered" from="ExplosionZone" to="." method="_on_explosion_zone_body_entered"]
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]

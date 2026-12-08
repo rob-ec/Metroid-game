@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://c7v0ifpdabs2i" path="res://graphics/tilesets/subway.png" id="3_b2cq8"]
 [ext_resource type="Texture2D" uid="uid://cgh7234wked4l" path="res://graphics/tilesets/walls.png" id="3_xb4v1"]
 [ext_resource type="PackedScene" uid="uid://bt3b65t7wufpl" path="res://scenes/entities/drone.tscn" id="5_urvlt"]
+[ext_resource type="Texture2D" uid="uid://6j2he24a4uda" path="res://graphics/lights/l3.png" id="6_ouxo3"]
+[ext_resource type="Texture2D" uid="uid://bo5lofshl02cv" path="res://graphics/lights/l0.png" id="7_icy5c"]
+[ext_resource type="Texture2D" uid="uid://cbn5tc4c0ckcp" path="res://graphics/lights/l2.png" id="8_rmjfq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_urvlt"]
 texture = ExtResource("3_b2cq8")
@@ -2741,6 +2744,13 @@ texture = ExtResource("3_b2cq8")
 [sub_resource type="TileSet" id="TileSet_ouxo3"]
 sources/0 = SubResource("TileSetAtlasSource_mbbpy")
 
+[sub_resource type="Gradient" id="Gradient_urvlt"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hvqwy"]
+gradient = SubResource("Gradient_urvlt")
+fill_from = Vector2(0.99130434, 0.46521738)
+fill_to = Vector2(0.5304348, 0)
+
 [node name="Level" type="Node2D" unique_id=1881059607]
 script = ExtResource("1_bovvr")
 
@@ -2803,8 +2813,32 @@ move_horizontally = true
 
 [node name="Drone9" parent="Entities" unique_id=1812882648 groups=["Drones"] instance=ExtResource("5_urvlt")]
 position = Vector2(254, 166)
-follow_lost_target = true
 
 [node name="Bullets" type="Node2D" parent="." unique_id=425617131]
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=381488669]
+color = Color(0.2520276, 0.25202766, 0.25202763, 1)
+blend_mode = 2
+
+[node name="DoorLight" type="PointLight2D" parent="." unique_id=470327229]
+position = Vector2(1144.46, 160.5)
+scale = Vector2(1.7668749, 1.078125)
+texture = SubResource("GradientTexture2D_hvqwy")
+
+[node name="SignLight" type="PointLight2D" parent="." unique_id=757082904]
+position = Vector2(170, 98)
+texture = ExtResource("6_ouxo3")
+
+[node name="SignLight2" type="PointLight2D" parent="." unique_id=735992226]
+position = Vector2(239, 488)
+texture = ExtResource("6_ouxo3")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=320782485]
+position = Vector2(466, 145)
+texture = ExtResource("7_icy5c")
+
+[node name="CeilingLight" type="PointLight2D" parent="." unique_id=518054658]
+position = Vector2(738, 99)
+texture = ExtResource("8_rmjfq")
 
 [connection signal="shoot" from="Entities/Player" to="." method="_on_player_shoot"]

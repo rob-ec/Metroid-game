@@ -1,10 +1,15 @@
 extends Node2D
 
+@onready var flickering_light: PointLight2D = $SignLight
+
 var bullet_scene: PackedScene = preload("res://scenes/entities/bullet.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	var light_tween = create_tween()
+	light_tween.set_loops()
+	light_tween.tween_property(flickering_light, "energy", 1.5, 2)
+	light_tween.tween_property(flickering_light, "energy", 0.5, 2)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
