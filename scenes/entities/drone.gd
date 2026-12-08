@@ -52,6 +52,8 @@ func _physics_process(_delta: float) -> void:
 		velocity = dir * speed
 	else:
 		watch_cycle()
+	
+	idle_sprite.flip_h = velocity.x > 0
 		
 	if not life:
 		explode()
