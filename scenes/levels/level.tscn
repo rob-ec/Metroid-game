@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dv7c8e0u2626o" path="res://scenes/levels/level.gd" id="1_bovvr"]
 [ext_resource type="Texture2D" uid="uid://c7v0ifpdabs2i" path="res://graphics/tilesets/subway.png" id="3_b2cq8"]
 [ext_resource type="Texture2D" uid="uid://cgh7234wked4l" path="res://graphics/tilesets/walls.png" id="3_xb4v1"]
+[ext_resource type="PackedScene" uid="uid://bt3b65t7wufpl" path="res://scenes/entities/drone.tscn" id="5_urvlt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_urvlt"]
 texture = ExtResource("3_b2cq8")
@@ -2768,6 +2769,41 @@ tile_set = SubResource("TileSet_ouxo3")
 
 [node name="Player" parent="Entities" unique_id=2136823423 instance=ExtResource("1_377w7")]
 position = Vector2(70, 194)
+
+[node name="Drone" parent="Entities" unique_id=200691541 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(236, 182)
+
+[node name="Drone2" parent="Entities" unique_id=1444546170 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(381, 277)
+move_horizontally = true
+
+[node name="Drone3" parent="Entities" unique_id=1011740426 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(952, 369)
+move_horizontally = true
+
+[node name="Drone4" parent="Entities" unique_id=1927376756 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(790, 422)
+move_vertically = true
+
+[node name="Drone5" parent="Entities" unique_id=798622791 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(236, 517)
+
+[node name="Drone6" parent="Entities" unique_id=1529335290 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(1092, 435)
+move_vertically = true
+
+[node name="Drone7" parent="Entities" unique_id=1956144339 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(880, 180)
+move_horizontally = true
+
+[node name="Drone8" parent="Entities" unique_id=433773283 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(451, 637)
+follow_lost_target = true
+move_horizontally = true
+
+[node name="Drone9" parent="Entities" unique_id=1812882648 groups=["Drones"] instance=ExtResource("5_urvlt")]
+position = Vector2(254, 166)
+follow_lost_target = true
 
 [node name="Bullets" type="Node2D" parent="." unique_id=425617131]
 
