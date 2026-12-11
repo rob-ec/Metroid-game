@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var bullets: Node2D = $Bullets 
 @onready var flickering_light: PointLight2D = $SignLight
 
 var bullet_scene: PackedScene = preload("res://scenes/entities/bullet.tscn")
@@ -23,5 +24,5 @@ func _on_player_shoot(pos: Vector2, dir: Vector2) -> void:
 	bullet.setup(pos, dir)
 	tween.tween_property(bullet, 'scale', Vector2(0.5, 0.5), 0.2)
 	tween.tween_property(bullet, 'scale', Vector2(0.8, 0.8), 0.4)
-	$Bullets.add_child(bullet)
+	bullets.add_child(bullet)
 	
