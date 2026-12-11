@@ -1,5 +1,10 @@
 extends CharacterBody2D
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var reload_timer: Timer = $ReloadTimer
+@onready var torso: Sprite2D = $Torso
+@onready var legs: Sprite2D = $Legs
+@onready var marker: Sprite2D = $Marker
 
 @export var SPEED: float = 300.0
 @export var JUMP_VELOCITY: float = -400.0
@@ -19,21 +24,37 @@ const gun_directions = {
 	Vector2i(1,-1):		7, # SOUTHEST
 }
 
+func get_aim() -> Vector2:
+	var aim: Vector2 = get_local_mouse_position().normalized()
+	var analog_aim: Vector2 = Input.get_vector("aim_to_left", "aim_to_right", "aim_to_up", "aim_to_down")
+	
+	if analog_aim != Vector2.ZERO:
+		aim = analog_aim
+	
+	return aim.normalized()
+
+
 func update_marker() -> void:
-	$Marker.position = get_local_mouse_position().normalized() * MARKER_RANGE
+	var aim: Vector2 = get_local_mouse_position().normalized()
+	var analog_aim: Vector2 = Input.get_vector("aim_to_left", "aim_to_right", "aim_to_up", "aim_to_down")
+	
+	if analog_aim != Vector2.ZERO:
+		aim = analog_aim
+	
+	marker.position = aim.normalized() * MARKER_RANGE
 
 func animation() -> void:
 	update_marker()
-	$Legs.flip_h = direction < 0
+	legs.flip_h = direction < 0
 	if is_on_floor():
-		$AnimationPlayer.current_animation = 'run' if direction else 'idle'
+		animation_player.current_animation = 'run' if direction else 'idle'
 	else:
-		$AnimationPlayer.current_animation = 'jump'
+		animation_player.current_animation = 'jump'
 	
 	var raw_dir := get_local_mouse_position().normalized()
 	var adjusted_dir := Vector2i(round(raw_dir.x), round(raw_dir.y))
 	
-	$Torso.frame = gun_directions[adjusted_dir]
+	torso.frame = gun_directions[adjusted_dir]
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -52,12 +73,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
 	# Handle shoot
-	if Input.is_action_just_pressed("shoot") and $ReloadTimer.time_left == 0:
-		shoot.emit(position, get_local_mouse_position().normalized())
-		$ReloadTimer.start()
+	if Input.is_action_just_pressed("shoot") and reload_timer.time_left == 0:
+		shoot.emit(position, get_aim())
+		reload_timer.start()
 		var tween := get_tree().create_tween()
-		tween.tween_property($Marker, "scale", Vector2(0.1, 0.1), 0.2)
-		tween.tween_property($Marker, "scale", Vector2(0.5, 0.5), 0.4)
+		tween.tween_property(marker, "scale", Vector2(0.1, 0.1), 0.2)
+		tween.tween_property(marker, "scale", Vector2(0.5, 0.5), 0.4)
 
 	move_and_slide()
 	animation()
