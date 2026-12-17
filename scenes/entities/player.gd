@@ -35,13 +35,7 @@ func get_aim() -> Vector2:
 
 
 func update_marker() -> void:
-	var aim: Vector2 = get_local_mouse_position().normalized()
-	var analog_aim: Vector2 = Input.get_vector("aim_to_left", "aim_to_right", "aim_to_up", "aim_to_down")
-	
-	if analog_aim != Vector2.ZERO:
-		aim = analog_aim
-	
-	marker.position = aim.normalized() * MARKER_RANGE
+	marker.position = get_aim() * MARKER_RANGE
 
 func animation() -> void:
 	update_marker()
@@ -51,7 +45,7 @@ func animation() -> void:
 	else:
 		animation_player.current_animation = 'jump'
 	
-	var raw_dir := get_local_mouse_position().normalized()
+	var raw_dir := get_aim()
 	var adjusted_dir := Vector2i(round(raw_dir.x), round(raw_dir.y))
 	
 	torso.frame = gun_directions[adjusted_dir]
